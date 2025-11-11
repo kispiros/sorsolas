@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diákcsoport randomizáló</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 30px;
+  background: #f7f7f7;
+}
+h1 {
+  text-align: center;
+}
+textarea {
+  width: 100%;
+  height: 150px;
+  font-size: 1em;
+}
+button {
+  margin: 10px 5px;
+  padding: 10px 20px;
+  font-size: 1em;
+  cursor: pointer;
+}
+#eredmeny {
+  margin-top: 20px;
+  padding: 15px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.group {
+  margin-bottom: 10px;
+  padding: 10px;
+  background: #e9f4ff;
+  border-radius: 5px;
+}
+</style>
+</head>
+<body>
+
+<h1>🎲 Diákcsoport Randomizáló</h1>
+
+<p>Írd be a diákok neveit (soronként egy nevet):</p>
+<textarea id="lista" placeholder="pl. Anna&#10;Béla&#10;Csilla&#10;Dénes"></textarea>
+
+<div>
+  <button onclick="kever()">Nevek véletlen sorrendben</button>
+  <button onclick="csoportositas()">Random csoportok</button>
+  <button onclick="sorsolas()">Sorsolj egy tanulót</button>
+</div>
+
+<div id="eredmeny"></div>
+
+<script>
+function getLista() {
+  const szoveg = document.getElementById('lista').value.trim();
+  if (!szoveg) return [];
+  return szoveg.split('\n').map(n => n.trim()).filter(n => n);
+}
+
+function kever() {
+  const nevek = getLista();
+  if (nevek.length === 0) return alert("Először adj meg neveket!");
+  const kevert = nevek.sort(() => Math.random() - 0.5);
+  document.getElementById('eredmeny').innerHTML =
+    "<h3>Véletlen sorrend:</h3><p>" + kevert.join(', ') + "</p>";
+}
+
+function csoportositas() {
+  const nevek = getLista();
+  if (nevek.length === 0) return alert("Először adj meg neveket!");
+  const meret = prompt("Hány fős csoportokat szeretnél?");
+  const n = parseInt(meret);
+  if (isNaN(n) || n <= 0) return alert("Érvénytelen szám!");
+  const kevert = nevek.sort(() => Math.random() - 0.5);
+  const eredmenyDiv = document.getElementById('eredmeny');
+  eredmenyDiv.innerHTML = "<h3>Véletlen csoportok ("+n+" fő):</h3>";
+  for (let i = 0; i < kevert.length; i += n) {
+    const csoport = kevert.slice(i, i + n);
+    const div = document.createElement('div');
+    div.className = 'group';
+    div.innerHTML = "<strong>Csoport " + (Math.floor(i/n)+1) + ":</strong> " + csoport.join(', ');
+    eredmenyDiv.appendChild(div);
+  }
+}
+
+function sorsolas() {
+  const nevek = getLista();
+  if (nevek.length === 0) return alert("Először adj meg neveket!");
+  const index = Math.floor(Math.random() * nevek.length);
+  const nyertes = nevek[index];
+  document.getElementById('eredmeny').innerHTML =
+    "<h3>🎉 Kisorsolt tanuló:</h3><p style='font-size:1.5em; font-weight:bold;'>" + nyertes + "</p>";
+}
+</script>
+
+</body>
+</html>
